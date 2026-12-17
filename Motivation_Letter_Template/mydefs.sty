@@ -1,0 +1,182 @@
+% !TeX encoding = UTF-8
+%====================================================================%
+% Packages, layout and commands.
+% Everything you may want to adjust is in section 1 (Settings).
+%====================================================================%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mydefs}
+
+%====================================================================%
+% 1. Settings
+% I believe this might be the most important part for you
+%====================================================================%
+
+% Language: english or ngerman (sets hyphenation, quotes and date)
+\newcommand{\doclanguage}{english}
+
+% Text
+\newcommand{\docfontsize}{12pt}      % any size, e.g. 11pt or 12pt
+\newcommand{\doclinespread}{1.0}     % line spacing, e.g. 1.0 or 1.5
+
+% Page margins
+\newcommand{\marginleft}{27mm}
+\newcommand{\marginright}{27mm}
+\newcommand{\margintop}{19.5mm}      % above the header line
+\newcommand{\marginbottom}{32.5mm}   % below the text, includes the footer
+
+% Lines at the top and bottom of the page (0pt = no line)
+\newcommand{\toprulewidth}{0.5pt}
+\newcommand{\bottomrulewidth}{0.5pt}
+
+% Line between the personal data and the text (0pt = no line)
+\newcommand{\personalrulewidth}{0.5pt}
+\newcommand{\personalrulecolor}{black!40}  % grey, higher number = darker
+
+% Spacing
+\newlength{\paragraphskip} \setlength{\paragraphskip}{5pt}  % between paragraphs
+\newlength{\titleafter}    \setlength{\titleafter}{14pt}    % below the title
+\newlength{\personalafter} \setlength{\personalafter}{10pt} % above and below the grey line
+\newlength{\sectionbefore} \setlength{\sectionbefore}{10pt} % above a heading
+\newlength{\sectionafter}  \setlength{\sectionafter}{2pt}   % below a heading
+\newlength{\signbefore}    \setlength{\signbefore}{14pt}    % above the closing phrase
+\newlength{\signheight}    \setlength{\signheight}{15mm}    % signature image or empty space
+
+%====================================================================%
+% 2. Packages
+%====================================================================%
+
+% Language and font
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman,english]{babel}
+\usepackage[autostyle]{csquotes}     % \enquote{...}
+\usepackage{fourier}
+\usepackage{fontsize}
+
+% Layout
+\usepackage[a4paper, includehead, ignorefoot,
+            headheight=15pt, headsep=20pt,
+            left=\marginleft, right=\marginright,
+            top=\margintop, bottom=\marginbottom]{geometry}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+
+% Tools
+\usepackage{etoolbox}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+%====================================================================%
+% 3. Layout
+%====================================================================%
+
+% Text
+\changefontsize{\docfontsize}
+\linespread{\doclinespread}
+\AtBeginDocument{\selectlanguage{\doclanguage}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\paragraphskip}
+\setlength{\emergencystretch}{20pt}
+\clubpenalty=10000                   % no single lines at the bottom
+\widowpenalty=10000                  % or top of a page
+
+% Headings: \section{...} and \subsection{...}, without numbers
+\setcounter{secnumdepth}{-1}
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\titlespacing*{\section}{0pt}{\sectionbefore}{\sectionafter}
+\titlespacing*{\subsection}{0pt}{\sectionbefore}{\sectionafter}
+
+% Header line and footer, the page number only appears from two pages on
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\theheaderleft}
+\fancyhead[C]{\small\theheadercenter}
+\fancyhead[R]{\small\theheaderright}
+\fancyfoot[C]{\ifnum\getpagerefnumber{LastPage}>1 \thepage\fi}
+\renewcommand{\headrulewidth}{\toprulewidth}
+\renewcommand{\footrulewidth}{\bottomrulewidth}
+
+%====================================================================%
+% 4. Metadata (filled in content/metadata.tex)
+%
+% \metafield{name} creates \name{...} to set a value
+% and \thename to print it.
+%====================================================================%
+\newcommand{\metafield}[1]{%
+  \csdef{the#1}{}%
+  \csdef{#1}##1{\csdef{the#1}{##1}}}
+
+\metafield{headerleft}
+\metafield{headercenter}
+\metafield{headerright}
+
+\metafield{doctitle}
+
+\metafield{personname}
+\metafield{personstreet}
+\metafield{personcity}
+\metafield{personemail}
+\metafield{personphone}
+
+\metafield{signname}
+\metafield{signcity}
+\metafield{signdate}
+\metafield{signimage}
+
+% Title and author in the PDF properties
+\AtBeginDocument{\hypersetup{pdftitle={\thedoctitle}, pdfauthor={\thepersonname}}}
+
+%====================================================================%
+% 5. Commands for the text
+%====================================================================%
+
+% \printline{\thename} - one line, nothing if the value is empty
+\newcommand{\printline}[1]{\ifdefempty{#1}{}{#1\par}}
+
+% \todaynumbers - today's date in numbers, e.g. 05.03.2026
+% (swap the three parts or the dots to get another order or separator)
+\newcommand{\twodigits}[1]{\ifnum#1<10 0\fi\the#1}
+\newcommand{\todaynumbers}{\twodigits{\day}.\twodigits{\month}.\the\year}
+
+% \showtitle - centred title
+\newcommand{\showtitle}{%
+  {\centering\LARGE\bfseries\thedoctitle\par}%
+  \vspace{\titleafter}}
+
+% \showpersonal - personal data with a grey line below
+\newcommand{\showpersonal}{%
+  \begin{minipage}[t]{\linewidth}
+    \printline{\thepersonname}%
+    \printline{\thepersonstreet}%
+    \printline{\thepersoncity}%
+    \printline{\thepersonemail}%
+    \printline{\thepersonphone}%
+  \end{minipage}\par
+  \vspace{\personalafter}%
+  {\color{\personalrulecolor}\hrule height \personalrulewidth}%
+  \vspace{\personalafter}}
+
+% \showsignature{closing phrase} - closing, signature, name, city and date
+% (always stays together on one page)
+\newcommand{\showsignature}[1]{%
+  \par\vspace{\signbefore}%
+  \begin{minipage}{\linewidth}
+    #1\par
+    \signaturebox
+    \printline{\thesignname}%
+    \thesigncity
+    \ifdefempty{\thesigncity}{}{\ifdefempty{\thesigndate}{}{, }}%
+    \thesigndate
+  \end{minipage}\par}
+
+% Signature image, or empty space if there is none
+\newcommand{\signaturebox}{%
+  \ifboolexpr{test {\ifdefempty{\thesignimage}}
+              or not test {\IfFileExists{\thesignimage}}}%
+    {\vspace{\signheight}}%
+    {\vspace{1ex}%
+     \includegraphics[height=\signheight, width=0.5\linewidth,
+                      keepaspectratio]{\thesignimage}\par}}
