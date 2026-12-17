@@ -1,0 +1,5 @@
+{
+    // Puts aux, log and other build files into a "build" folder next to main.tex.
+    // The PDF stays next to main.tex.
+    "latex-workshop.latex.auxDir": "%DIR%/build"
+}

@@ -68,7 +68,8 @@ out/
 # ---------------------------------------------------------------
 # Editor and system files
 # ---------------------------------------------------------------
-.vscode/
+.vscode/*
+!.vscode/settings.json
 .idea/
 *.code-workspace
 *.bak
