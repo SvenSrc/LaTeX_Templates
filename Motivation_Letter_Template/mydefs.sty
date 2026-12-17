@@ -28,10 +28,14 @@
 \newcommand{\toprulewidth}{0.5pt}
 \newcommand{\bottomrulewidth}{0.5pt}
 
+% Line between the personal data and the text (0pt = no line)
+\newcommand{\personalrulewidth}{0.5pt}
+\newcommand{\personalrulecolor}{black!40}  % grey, higher number = darker
+
 % Spacing
 \newlength{\paragraphskip} \setlength{\paragraphskip}{5pt}  % between paragraphs
 \newlength{\titleafter}    \setlength{\titleafter}{14pt}    % below the title
-\newlength{\personalafter} \setlength{\personalafter}{22pt} % below the personal data
+\newlength{\personalafter} \setlength{\personalafter}{10pt} % above and below the grey line
 \newlength{\sectionbefore} \setlength{\sectionbefore}{10pt} % above a heading
 \newlength{\sectionafter}  \setlength{\sectionafter}{2pt}   % below a heading
 \newlength{\signbefore}    \setlength{\signbefore}{14pt}    % above the closing phrase
@@ -61,6 +65,7 @@
 % Tools
 \usepackage{etoolbox}
 \usepackage{graphicx}
+\usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 
 %====================================================================%
@@ -141,7 +146,7 @@
   {\centering\LARGE\bfseries\thedoctitle\par}%
   \vspace{\titleafter}}
 
-% \showpersonal - personal data
+% \showpersonal - personal data with a grey line below
 \newcommand{\showpersonal}{%
   \begin{minipage}[t]{\linewidth}
     \printline{\thepersonname}%
@@ -150,6 +155,8 @@
     \printline{\thepersonemail}%
     \printline{\thepersonphone}%
   \end{minipage}\par
+  \vspace{\personalafter}%
+  {\color{\personalrulecolor}\hrule height \personalrulewidth}%
   \vspace{\personalafter}}
 
 % \showsignature{closing phrase} - closing, signature, name, city and date
