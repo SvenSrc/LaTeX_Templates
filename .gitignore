@@ -1,0 +1,81 @@
+# ---------------------------------------------------------------
+# Compiled documents
+# ---------------------------------------------------------------
+*.dvi
+*.xdv
+*.ps
+
+# ---------------------------------------------------------------
+# LaTeX build files
+# ---------------------------------------------------------------
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.lol
+*.loa
+*.loe
+*.thm
+*.fls
+*.fdb_latexmk
+*.synctex
+*.synctex.gz
+*.synctex(busy)
+*.synctex.gz(busy)
+
+# Bibliography (biber / bibtex)
+*.bbl
+*.bbl-SAVE-ERROR
+*.bcf
+*.bcf-SAVE-ERROR
+*.blg
+*.run.xml
+*-blx.bib
+
+# Index, glossary, acronyms, nomenclature
+*.idx
+*.ilg
+*.ind
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.nlg
+*.nlo
+*.nls
+
+# Beamer
+*.nav
+*.snm
+*.vrb
+
+# minted, svg, TikZ externalisation
+_minted*/
+svg-inkscape/
+*.pdf_tex
+*.auxlock
+
+# Output folders
+build/
+out/
+%OUTDIR%/
+
+# ---------------------------------------------------------------
+# Editor and system files
+# ---------------------------------------------------------------
+.vscode/
+.idea/
+*.code-workspace
+*.bak
+*.bak[0-9]*
+indent.log
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
